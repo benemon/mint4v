@@ -1,6 +1,6 @@
 module mint4v
 
-go 1.26.6
+go 1.26.11
 
 require (
 	github.com/hashicorp/hcl/v2 v2.25.0

@@ -8,7 +8,7 @@ RUN go mod download
 COPY test/mockcpd/ test/mockcpd/
 RUN CGO_ENABLED=0 go build -trimpath -o mockcpd ./test/mockcpd
 
-FROM registry.access.redhat.com/ubi9/ubi-micro:9.9@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50
+FROM registry.access.redhat.com/ubi9/ubi-micro:9.9@sha256:1e9b608b3cc00106edbb51b396c9cc4abd7f390b1bec3dbff769afd14ec12d03
 COPY --from=builder /workspace/mockcpd /usr/local/bin/mockcpd
 USER 1001
 ENTRYPOINT ["/usr/local/bin/mockcpd"]
